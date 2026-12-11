@@ -67,6 +67,25 @@ rule fastqc:
 #   Read the script first: it uses names like snakemake@input$r1.
 #   Your input, output and params must use exactly those names.
 
+rule filter_trim:
+    input:
+        r1=RAW + "/{sample}_L001_R1_001.fastq",
+        r2=RAW + "/{sample}_L001_R2_001.fastq"
+    output:
+        r1="results/filtered/{sample}_R1.fastq.gz",
+        r2="results/filtered/{sample}_R2.fastq.gz",
+        stats="results/filtered/{sample}.stats.tsv"
+    params:
+        trunc_f=config["dada2"]["trunc_f"],
+        trunc_r=config["dada2"]["trunc_r"],
+        maxee_f=config["dada2"]["maxee_f"],
+        maxee_r=config["dada2"]["maxee_r"]
+    threads: 2
+    log: "logs/filter/{sample}.log"
+    conda: "envs/dada2.yaml"
+    script: "scripts/filter_trim.R"
+
+
 
 # ---- Step 2: denoise, merge pairs, remove chimeras (one job, all samples) ---
 # TODO [BLANK-2] Write `rule denoise`. Skill: an aggregating rule that waits for
@@ -75,6 +94,24 @@ rule fastqc:
 #   output: results/dada2/seqtab_nochim.rds, results/dada2/read_tracking.tsv
 #   threads: 8 | log: logs/denoise.log | conda: envs/dada2.yaml
 #   script: scripts/denoise.R  (check the names it expects)
+
+rule denoise:
+    input:
+        r1=expand(
+            "results/filtered/{sample}_R1.fastq.gz",
+            sample=SAMPLES
+        ),
+        r2=expand(
+            "results/filtered/{sample}_R2.fastq.gz",
+            sample=SAMPLES
+        )
+    output:
+        seqtab="results/dada2/seqtab_nochim.rds",
+        track="results/dada2/read_tracking.tsv"
+    threads: 8
+    log: "logs/denoise.log"
+    conda: "envs/dada2.yaml"
+    script: "scripts/denoise.R"
 
 
 # ---- Step 3: assign taxonomy (runs once) ------------------------------------
@@ -98,6 +135,23 @@ rule taxonomy:
 #   params: rarefy_depth and seed from config["diversity"]
 #   log: logs/diversity.log | conda: envs/dada2.yaml
 #   script: scripts/diversity.R  (check the names it expects)
+
+rule diversity:
+    input:
+        seqtab="results/dada2/seqtab_nochim.rds",
+        taxa="results/dada2/taxa.rds"
+    output:
+        alpha="results/diversity/alpha.tsv",
+        alpha_pdf="results/diversity/alpha.pdf",
+        pcoa="results/diversity/bray_pcoa.pdf",
+        genus="results/diversity/genus_barplot.pdf"
+    params:
+        depth=config["diversity"]["rarefy_depth"],
+        seed=config["diversity"]["seed"]
+    log: "logs/diversity.log"
+    conda: "envs/dada2.yaml"
+    script: "scripts/diversity.R"
+
 
 # ---- QC summary: MultiQC (Task 2) -------------------------------------------
 # TODO (Task 2) Write `rule multiqc`: collect the FastQC reports of all samples
