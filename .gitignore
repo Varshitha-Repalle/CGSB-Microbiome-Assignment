@@ -1,0 +1,7 @@
+.snakemake/
+*.fastq
+*.fastq.gz
+*.rds
+Snakefile.original
+results/fastqc/
+results/filtered/
