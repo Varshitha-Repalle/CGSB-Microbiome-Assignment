@@ -39,7 +39,7 @@ rule all:
         "results/diversity/genus_barplot.pdf",   # composition, top 10 genera
         # TODO (Task 2): write a MultiQC rule at the end of this file, then
         # remove the # from the next line so Snakemake builds the report.
-        # "results/multiqc/multiqc_report.html",
+        "results/multiqc/multiqc_report.html",
 
 
 # ---- Read quality reports with FastQC (one job per read file) ---------------
@@ -159,3 +159,19 @@ rule diversity:
 #   log: logs/multiqc.log | conda: envs/qc.yaml (MultiQC is already in it)
 #   Think about the input: asking for the FastQC .zip files is what makes the
 #   fastqc rule run.
+
+
+
+rule multiqc:
+    input:
+        expand(
+            "results/fastqc/{sample}_L001_{read}_001_fastqc.zip",
+            sample=SAMPLES,
+            read=["R1", "R2"]
+        )
+    output:
+        "results/multiqc/multiqc_report.html"
+    log: "logs/multiqc.log"
+    conda: "envs/qc.yaml"
+    shell:
+        "multiqc {input} --outdir results/multiqc --filename multiqc_report.html --force > {log} 2>&1"
