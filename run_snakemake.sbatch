@@ -34,7 +34,7 @@ set -euo pipefail
 # Make "conda activate" work inside a batch job, then load the environment
 # that contains Snakemake (created once, see the assignment sheet).
 source "$(conda info --base)/etc/profile.d/conda.sh"
-conda activate cgsb
+conda activate snakemake
 
 # --cores: use the cores SLURM gave this job (8)
 # --use-conda: build/use the software environment in envs/ for each rule
