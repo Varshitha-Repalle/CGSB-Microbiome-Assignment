@@ -22,20 +22,16 @@ updated for Experiment 2.
 
 ### Explanation
 
-Increasing the rarefaction depth affects the diversity analysis because this rule uses the parameter to subsample reads to an equal sequencing depth.
+When I increased the rarefaction depth, only the diversity rule and the all rule were scheduled to run again.
+The all rule was scheduled because it depends on the updated diversity outputs.
 
-The diversity rule is scheduled to regenerate the alpha diversity table, alpha diversity plot, Bray–Curtis PCoA plot and genus composition plot.
+The diversity rule uses rarefaction depth to sample an equal number of reads from each sample. Changing this value affects the diversity table and plots.
 
-The upstream FastQC, filtering, denoising, taxonomy and MultiQC jobs do not need to rerun because their inputs and parameters remain unchanged.
+FastQC, filtering, denoising, taxonomy and MultiQC did not need to run again because their parameters were unchanged.
 
-The rule `all` is scheduled because it depends on the updated diversity outputs.
+Initially, the dry run showed 62 jobs. After including `--use-conda`, it showed only two jobs because the software environment settings matched the previous run.
 
-This demonstrates incremental execution and reproducibility in Snakemake.
-
-The initial dry run without `--use-conda` scheduled 62 jobs due to software environment provenance differences. Including `--use-conda`, consistent with the original batch execution, isolated the parameter change and reduced the scheduled jobs to two.
-
-The additional `cluster_paths.yaml` configuration provides the available cluster data paths without modifying the original `config.yaml`.
-
+I used `cluster_paths.yaml` because the original data paths were unavailable on the cluster. The original `config.yaml` was not modified.
 
 ## Task 6: Biological Interpretation and Parameter Analysis
 
@@ -105,10 +101,10 @@ Plots:
 
 ### Conclusion
 
-The main biological results remained similar across all three runs. Early samples generally showed higher alpha diversity, and the PCoA plots showed clear separation between Early and Late samples.
+From the three runs, I observed that Early samples generally had higher alpha diversity than Late samples. The PCoA plots also showed a similar separation between the two groups in all three runs.
 
-However, read retention, sample retention, ASV counts and exact diversity values depended on the parameters used.
+Increasing the rarefaction depth reduced the number of samples retained, while stricter filtering reduced the number of reads and ASVs.
 
-The Shannon diversity difference was not statistically significant in any run. The PCoA separation was consistent but was not statistically tested. Relative abundance also does not represent absolute bacterial abundance.
+The Shannon diversity difference was not statistically significant in any run. The PCoA separation was visible, but no statistical test was performed for it. Relative abundance does not indicate absolute bacterial abundance.
 
-Overall, the main community composition pattern was stable across the two parameter changes tested.
+Overall, the main biological pattern remained similar even though some numerical results changed with the parameters.
