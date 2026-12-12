@@ -9,7 +9,9 @@ The parameter `diversity.rarefy_depth` was changed from 1500 to 3000 in `my_para
 ```bash
 snakemake -n --use-conda --configfile config.yaml cluster_paths.yaml my_params.yaml
 ```
-
+The original Task 5 parameter settings are preserved in
+my_params_experiment1.yaml because my_params.yaml was later
+updated for Experiment 2.
 ### Dry-run job summary
 
 | Rule | Count |
@@ -97,6 +99,8 @@ Plots:
 | Samples retained | 19 | 17 | 19 |
 | Phylum assignment (%) | 100 | 100 | 100 |
 | Genus assignment (%) | 52.75 | 52.75 | 51.44 |
+| Median observed richness (Early) | 90 | 98 | 88 |
+| Median observed richness (Late) | 74 | 80.5 | 74.5 |
 | Shannon p-value | 0.1128 | 0.1388 | 0.1333 |
 
 ### Conclusion
