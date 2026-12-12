@@ -9,8 +9,8 @@
 #
 # Examples (remove the # in front of ONE line to use it):
 # dada2:     {trunc_r: 140}
-# dada2:     {maxee_f: 1}
-diversity: {rarefy_depth: 3000}
+dada2:     {maxee_f: 1}
+# diversity: {rarefy_depth: 3000}
 # diversity: {seed: 42}
 # =============================================================================
 

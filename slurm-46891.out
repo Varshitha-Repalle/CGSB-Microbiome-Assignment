@@ -1,0 +1,61 @@
+Config file config.yaml is extended by additional config specified via the command line.
+Assuming unrestricted shared filesystem usage.
+
+SNAKEMAKE
+=========
+  Date: 2026-12-11 21:01:41
+  Workflow ID: 4a3466b2-cf77-4aed-bd67-f287ea2a0aed
+  Platform: Linux-5.15.0-1073-nvidia-x86_64-with-glibc2.35
+  Host: dgxa
+  User: se24ucab018
+  Snakemake version: 9.27.1
+  Python version: 3.14.10 | packaged by conda-forge | (main, Oct 26 2026, 11:35:38) [GCC 15.3.0]
+  Command: /dgxa_home/se24ucab018/miniconda3/envs/snakemake/bin/snakemake --cores 8 --use-conda --rerun-incomplete --configfile config.yaml experiment1.yaml
+  Snakefile: /dgxa_home/se24ucab018/microbiome_assignment/Snakefile
+  Base directory: /dgxa_home/se24ucab018/microbiome_assignment
+  Run directory: /dgxa_home/se24ucab018/microbiome_assignment
+  Working directory: /dgxa_home/se24ucab018/microbiome_assignment
+  Config file(s): [PosixPath('/dgxa_home/se24ucab018/microbiome_assignment/config.yaml'), PosixPath('/dgxa_home/se24ucab018/microbiome_assignment/experiment1.yaml'), 'config.yaml']
+  Config MD5: 6d21ca8069e2c43181f57678bfc01f58
+
+Building DAG of jobs...
+Your conda installation is not configured to use strict channel priorities. This is however important for having robust and correct environments (for details, see https://conda-forge.org/docs/user/tipsandtricks.html). Please consider to configure strict priorities by executing 'conda config --set channel_priority strict'.
+Using shell: /usr/bin/bash
+Provided cores: 8
+Rules claiming more threads will be scaled down.
+Job stats:
+job          count
+---------  -------
+diversity        1
+all              1
+total            2
+
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Dec 11 21:01:43 2026]
+localrule diversity:
+    input: results/dada2/seqtab_nochim.rds, results/dada2/taxa.rds
+    output: results/diversity/alpha.tsv, results/diversity/alpha.pdf, results/diversity/bray_pcoa.pdf, results/diversity/genus_barplot.pdf
+    log: logs/diversity.log
+    jobid: 1
+    reason: Params have changed since last execution: Union of exclusive params before and now across all output: before: 1500 now: 3000 
+    resources: tmpdir=/tmp
+Activating conda environment: .snakemake/conda/b8530fd40e763d12bba5b8184405bac6_
+[Fri Dec 11 21:01:52 2026]
+Finished jobid: 1 (Rule: diversity)
+1 of 2 steps (50%) done
+Select jobs to execute...
+Execute 1 jobs...
+
+[Fri Dec 11 21:01:52 2026]
+localrule all:
+    input: results/diversity/alpha.tsv, results/diversity/alpha.pdf, results/diversity/bray_pcoa.pdf, results/diversity/genus_barplot.pdf, results/multiqc/multiqc_report.html
+    jobid: 0
+    reason: Input files updated by another job: results/diversity/alpha.tsv, results/diversity/alpha.pdf, results/diversity/genus_barplot.pdf, results/diversity/bray_pcoa.pdf
+    resources: tmpdir=/tmp
+[Fri Dec 11 21:01:52 2026]
+Finished jobid: 0 (Rule: all)
+2 of 2 steps (100%) done
+Complete log(s): /dgxa_home/se24ucab018/microbiome_assignment/.snakemake/log/2026-12-11T210141.229784.snakemake.log
+Elapsed time: 0:00:11.394269

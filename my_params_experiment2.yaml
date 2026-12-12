@@ -1,0 +1,19 @@
+# =============================================================================
+# YOUR parameter changes (Tasks 5 and 6).
+#
+# List ONLY the settings you change. Everything else keeps its default from
+# config.yaml. Change ONE parameter at a time, so you know what caused an effect.
+#
+# Use:   snakemake -n --configfile my_params.yaml      (what would re-run?)
+#        sbatch run_snakemake.sbatch my_params.yaml    (re-run with your changes)
+#
+# Examples (remove the # in front of ONE line to use it):
+# dada2:     {trunc_r: 140}
+dada2:     {maxee_f: 1}
+# diversity: {rarefy_depth: 3000}
+# diversity: {seed: 42}
+# =============================================================================
+
+# This line only keeps the file from being empty (an empty file is an error).
+# It is not used by the pipeline.
+note: "my parameter changes"

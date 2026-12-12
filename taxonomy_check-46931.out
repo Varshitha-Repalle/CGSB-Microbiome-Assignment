@@ -1,0 +1,24 @@
+
+ results_default 
+Total ASVs: 218 
+Phylum assigned: 218 
+Phylum percentage: 100 %
+Genus assigned: 115 
+Genus percentage: 52.75 %
+Genus unassigned: 103 
+
+ results_experiment1 
+Total ASVs: 218 
+Phylum assigned: 218 
+Phylum percentage: 100 %
+Genus assigned: 115 
+Genus percentage: 52.75 %
+Genus unassigned: 103 
+
+ results_experiment2 
+Total ASVs: 208 
+Phylum assigned: 208 
+Phylum percentage: 100 %
+Genus assigned: 107 
+Genus percentage: 51.44 %
+Genus unassigned: 101 

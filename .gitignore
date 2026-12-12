@@ -5,3 +5,10 @@
 Snakefile.original
 results/fastqc/
 results/filtered/
+
+results_*/fastqc/
+results_*/filtered/
+results_*/multiqc/
+results/multiqc/multiqc_report_data/
+report_plots/
+report_plots.tar.gz
